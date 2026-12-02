@@ -2,7 +2,7 @@
 permalink: /
 author_profile: true
 stylesheets:
-  - /assets/css/home.css?v=20261026
+  - /assets/css/home.css?v=20261203
 redirect_from: 
   - /about/
   - /about.html
@@ -18,7 +18,7 @@ News
 <div class="news-box">
   <ul class="news-list">
 
-<li><span class="news-date"><em>2026.10</em></span> 🎉 Our team ranked <strong>9th out of 47 teams (Top 19.1%)</strong> in the preliminary round of <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>, advancing to the final round as one of <strong>21 finalist teams</strong>.</li>
+<li><span class="news-date"><em>2026.12</em></span> 🎉 Our team placed <strong>3rd worldwide in the finals</strong> of <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>.</li>
 
 <li><span class="news-date"><em>2026.05</em></span> 🎉🎉 <strong>ECCV +1</strong>! Our paper <strong>CoCo</strong> was accepted to ECCV 2026.</li>
 
@@ -368,15 +368,14 @@ Projects
 <div class="project-card project-card--challenge" data-category="project">
   <div style="display: flex; align-items: center;">
     <figure class="project-demo">
-      <video src="{{ '/downloads/robosyn-official-table-rearrangement.mp4' | relative_url }}" controls muted loop playsinline preload="metadata" aria-label="Official RoboSynChallenge table rearrangement simulation demo"></video>
+      <video src="https://github.com/oplisty/oplisty.github.io/releases/download/robosynchallenge-demo/robosynchallenge-demo.mp4" poster="{{ '/images/robosynchallenge-demo-poster.jpg' | relative_url }}" controls playsinline preload="none" aria-label="RoboSynChallenge demo video"></video>
+      <button class="project-demo-play" type="button" hidden>Play demo</button>
     </figure>
     <div>
       <strong>RoboSynChallenge @ NeurIPS 2026</strong><br>
       <i style="font-size: 13px;"><a href="https://oplisty.github.io/"><strong>Zepeng Lin</strong></a>, Yifan Liu, Wei Shan, Yinuo Ge, Muyang Li.</i>
-      <div class="project-result"><strong>9 / 47</strong><span>Preliminary round · Top 19.1%</span></div>
-      <p class="project-summary">Our team qualified for the final round as one of 21 finalist teams in this robot manipulation challenge, bridging simulation and real-world evaluation.</p>
+      <div class="project-result"><strong>3rd Worldwide</strong><span>Final Round</span></div>
       <div class="project-links">
-        <span class="pub-badge project-finalist">Finalist</span>
         <a class="pub-badge" href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">Challenge website ↗</a>
       </div>
     </div>
@@ -455,7 +454,7 @@ Projects
 
 Awards
 --------
-- *2026.10*, <strong>Finalist</strong>, <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong> — Preliminary round: <strong>9 / 47 teams (Top 19.1%)</strong>.
+- *2026.12*, <strong>3rd Place Worldwide (Finals)</strong>, <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>.
 - *2025.11*, The first prise in <strong><a href="https://www.cms.org.cn/Home/comp/comp_details/id/1434.html">The Chinese Mathematics Competitions for College Students</a></strong> (Top 6%).
 - *2025.05*, Meritorious Winner in <strong><a href="https://www.comap.com/contests/mcm-icm">Mathematical Contest in Modeling</a></strong> (Top 6%).
 
@@ -473,4 +472,5 @@ Talks
 
 <script src="/assets/js/pub_media_rotator.js"></script>
 <script src="{{ '/assets/js/card-scroll.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/project-demo.js' | relative_url }}" defer></script>
 <script src="/assets/js/click-confetti.js"></script>
