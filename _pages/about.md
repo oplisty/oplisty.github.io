@@ -374,7 +374,7 @@ Projects
     <div>
       <strong>RoboSynChallenge @ NeurIPS 2026</strong><br>
       <i style="font-size: 13px;"><a href="https://oplisty.github.io/"><strong>Zepeng Lin</strong></a>, Yifan Liu, Wei Shan, Yinuo Ge, Muyang Li.</i>
-      <div class="project-result"><strong>3rd Worldwide</strong><span>Final Round</span></div>
+      <div class="project-result"><strong>🎉🎉🥉 3rd Worldwide</strong><span>Final Round</span></div>
       <div class="project-links">
         <a class="pub-badge" href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">Challenge website ↗</a>
       </div>
