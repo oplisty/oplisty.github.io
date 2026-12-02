@@ -18,7 +18,7 @@ News
 <div class="news-box">
   <ul class="news-list">
 
-<li><span class="news-date"><em>2026.12</em></span> 🎉 Our team placed <strong>3rd worldwide in the finals</strong> of <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>.</li>
+<li><span class="news-date"><em>2026.12</em></span> 🥉 Our team placed <strong>3rd worldwide in the finals</strong> of <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>.</li>
 
 <li><span class="news-date"><em>2026.05</em></span> 🎉🎉 <strong>ECCV +1</strong>! Our paper <strong>CoCo</strong> was accepted to ECCV 2026.</li>
 
