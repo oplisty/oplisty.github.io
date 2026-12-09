@@ -2,7 +2,7 @@
 permalink: /
 author_profile: true
 stylesheets:
-  - /assets/css/home.css?v=20261203
+  - /assets/css/home.css?v=20261209-2
 redirect_from: 
   - /about/
   - /about.html
@@ -291,8 +291,19 @@ Industry Experience
 -->
 
 
-Publications
---------------
+<h2 class="publication-tabs-heading">
+  <span class="publication-tabs" role="tablist" aria-label="Research and publications">
+    <button type="button" id="selected-research" role="tab" aria-controls="selected-research-panel" aria-selected="true">Selected Research</button>
+    <span aria-hidden="true">/</span>
+    <button type="button" id="publications" role="tab" aria-controls="publications-panel" aria-selected="false" tabindex="-1">All Publications</button>
+  </span>
+</h2>
+<div class="selected-research publication-view" id="selected-research-panel" role="tabpanel" aria-labelledby="selected-research" tabindex="0">
+{% include embodiedsmith-card.html featured=true %}
+{% include robosynchallenge-card.html %}
+</div>
+
+<div class="publication-view" id="publications-panel" role="tabpanel" aria-labelledby="publications" tabindex="0" hidden>
 <p class="card-scroll-hint" id="publications-scroll-hint">3 publications · Scroll to explore ↓</p>
 <div id="publications-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="publications" aria-describedby="publications-scroll-hint">
 <div class="publication-card">
@@ -314,28 +325,7 @@ Publications
   </div>
 </div>
 
-<div class="publication-card">
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <img src="images/embodiedsmith-teaser.png" alt="EmbodiedSmith teaser" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
-      <video src="downloads/embodiedsmith-demo.mp4" muted playsinline style="width: 320px; height: 180px; object-fit: contain; margin: 0 auto;"></video>
-    </div>
-    <div>
-      <strong>EmbodiedSmith: Scaling Embodied Data through Recursive Self-Improvement Flywheel in Simulation</strong><br>
-      <i style="font-size: 13px;">
-        Yikai Qin<sup>*</sup>, Yifei Deng<sup>*</sup>, Mingjian Liang<sup>*</sup>, Wenxuan Song<sup>†,*</sup>,
-        <a href="https://oplisty.github.io/" target="_blank"><strong>ZePeng Lin</strong></a><sup>*</sup>,
-        Zhiyi Jiang<sup>*</sup>, Jiajun Fu, Qiao Sun, Huashuo Lei, Xicheng Gong, Jiayi Chen, Han Zhao, Shuanghao Bai, Pengxiang Ding, Pengwei Wang, Haoang Li<sup>‡</sup>.
-      </i><br>
-      <i style="font-size: 11px; color: #6b7280;"><sup>*</sup>Equal Contribution, <sup>†</sup>Project Lead, <sup>‡</sup>Corresponding Author.</i><br>
-      A recursive self-improvement flywheel that scales embodied data generation in simulation.
-      <br>
-      <b><i style="color:#83a1c7;">ICLR 2027 (In Submission)</i></b>
-      <br>
-      <a class="pub-badge pub-badge-arxiv" href="https://arxiv.org/abs/2610.07969v1" target="_blank">arXiv:2610.07969</a>
-    </div>
-  </div>
-</div>
+{% include embodiedsmith-card.html %}
 
 <div class="publication-card">
   <div style="display: flex; align-items: center;">
@@ -359,29 +349,13 @@ Publications
   </div>
 </div>
 </div>
+</div>
 
 
 Projects
 --------
-<p class="card-scroll-hint" id="projects-scroll-hint">5 projects · Scroll to explore ↓</p>
+<p class="card-scroll-hint" id="projects-scroll-hint">4 projects · Scroll to explore ↓</p>
 <div id="projects-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="projects" aria-describedby="projects-scroll-hint">
-<div class="project-card project-card--challenge" data-category="project">
-  <div style="display: flex; align-items: center;">
-    <figure class="project-demo">
-      <video src="https://github.com/oplisty/oplisty.github.io/releases/download/robosynchallenge-demo/robosynchallenge-demo.mp4" poster="{{ '/images/robosynchallenge-demo-poster.jpg' | relative_url }}" controls playsinline preload="none" aria-label="RoboSynChallenge demo video"></video>
-      <button class="project-demo-play" type="button" hidden>Play demo</button>
-    </figure>
-    <div>
-      <strong>SLA-Trimix · RoboSynChallenge @ NeurIPS 2026</strong><br>
-      <i style="font-size: 13px;"><a href="https://oplisty.github.io/"><strong>Zepeng Lin</strong></a>, Yifan Liu, Wei Shan, Yinuo Ge, Muyang Li.</i>
-      <div class="project-result"><strong>🥉 3rd Worldwide</strong><span>Final Round</span></div>
-      <div class="project-links">
-        <a class="pub-badge" href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">Challenge website ↗</a>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div class="project-card" data-category="project">
   <div style="display: flex; align-items: center;">
     <div class="pub-media-rotator" data-interval="4000" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
@@ -471,6 +445,7 @@ Talks
 - 
 
 <script src="/assets/js/pub_media_rotator.js"></script>
+<script src="{{ '/assets/js/publication-tabs.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/card-scroll.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/project-demo.js' | relative_url }}" defer></script>
 <script src="/assets/js/click-confetti.js"></script>

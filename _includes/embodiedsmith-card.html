@@ -1,0 +1,24 @@
+<div class="publication-card{% if include.featured %} featured{% endif %}">
+  <div style="display: flex; align-items: center;">
+    <div class="pub-media-rotator" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
+      <img src="{{ '/images/embodiedsmith-teaser.png' | relative_url }}" alt="EmbodiedSmith teaser" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
+      {% if include.featured %}
+      <video src="{{ '/downloads/embodiedsmith-demo.mp4' | relative_url }}" muted playsinline style="width: 320px; height: 180px; object-fit: contain; margin: 0 auto;"></video>
+      {% endif %}
+    </div>
+    <div>
+      <strong>EmbodiedSmith: Scaling Embodied Data through Recursive Self-Improvement Flywheel in Simulation</strong><br>
+      <i style="font-size: 13px;">
+        Yikai Qin<sup>*</sup>, Yifei Deng<sup>*</sup>, Mingjian Liang<sup>*</sup>, Wenxuan Song<sup>†,*</sup>,
+        <a href="https://oplisty.github.io/" target="_blank"><strong>ZePeng Lin</strong></a><sup>*</sup>,
+        Zhiyi Jiang<sup>*</sup>, Jiajun Fu, Qiao Sun, Huashuo Lei, Xicheng Gong, Jiayi Chen, Han Zhao, Shuanghao Bai, Pengxiang Ding, Pengwei Wang, Haoang Li<sup>‡</sup>.
+      </i><br>
+      <i style="font-size: 11px; color: #6b7280;"><sup>*</sup>Equal Contribution, <sup>†</sup>Project Lead, <sup>‡</sup>Corresponding Author.</i><br>
+      A recursive self-improvement flywheel that scales embodied data generation in simulation.
+      <br>
+      <b><i style="color:#83a1c7;">ICLR 2027 (In Submission)</i></b>
+      <br>
+      <a class="pub-badge pub-badge-arxiv" href="https://arxiv.org/abs/2610.07969v1" target="_blank">arXiv:2610.07969</a>
+    </div>
+  </div>
+</div>

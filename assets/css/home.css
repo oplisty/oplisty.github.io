@@ -4,6 +4,7 @@
 
 #news,
     #experience,
+    #selected-research,
     #publications,
     #projects,
     #awards,
@@ -179,7 +180,39 @@
         border-color: #ca6f6f;
     }
 
-      .publication-view[hidden] {
+    .publication-tabs {
+        display: flex;
+        align-items: center;
+        gap: clamp(5px, 1.5vw, 12px);
+        color: #807373;
+    }
+
+    .publication-tabs button {
+        min-height: 44px;
+        padding: 4px clamp(6px, 1.4vw, 12px);
+        border: 1px solid transparent;
+        border-radius: 6px;
+        background: transparent;
+        color: #625656;
+        font: inherit;
+        font-size: clamp(0.875rem, 3.7vw, 1em);
+        line-height: 1.25;
+        cursor: pointer;
+    }
+
+    .publication-tabs button:hover,
+    .publication-tabs button[aria-selected="true"] {
+        border-color: #e4bdb1;
+        background: #fff4ef;
+        color: #793c34;
+    }
+
+    .publication-tabs button:focus-visible {
+        outline: 2px solid #9d5146;
+        outline-offset: 2px;
+    }
+
+    .publication-view[hidden] {
         display: none !important;
     }
 
@@ -326,34 +359,36 @@
         outline-offset: 4px;
         border-radius: 8px;
     }
-    .two-card-scroll > .publication-card,
-    .two-card-scroll > .project-card {
+    .selected-research {
+        display: grid;
+        gap: 20px;
+    }
+    :is(.two-card-scroll, .selected-research) > :is(.publication-card, .project-card) {
         flex: 0 0 auto;
         margin: 0;
         padding: 12px;
     }
-    .two-card-scroll > div > div {
+    :is(.two-card-scroll, .selected-research) > div > div {
         width: 100%;
         min-width: 0;
         gap: 16px;
     }
-    .two-card-scroll > div > div > div:last-child {
+    :is(.two-card-scroll, .selected-research) > div > div > div:last-child {
         min-width: 0;
         overflow-wrap: anywhere;
     }
-    .two-card-scroll .pub-media-rotator,
-    .two-card-scroll .project-demo {
+    :is(.two-card-scroll, .selected-research) :is(.pub-media-rotator, .project-demo) {
         flex: 0 0 36% !important;
         width: 36% !important;
         height: auto !important;
         min-width: 0;
         margin: 0 !important;
     }
-    .two-card-scroll .pub-media-rotator {
+    :is(.two-card-scroll, .selected-research) .pub-media-rotator {
         aspect-ratio: 16 / 9;
     }
-    .two-card-scroll .pub-media-rotator > img,
-    .two-card-scroll .pub-media-rotator > video { display: block; }
+    :is(.two-card-scroll, .selected-research) .pub-media-rotator > img,
+    :is(.two-card-scroll, .selected-research) .pub-media-rotator > video { display: block; }
     .project-demo {
         display: block;
         position: relative;
@@ -421,8 +456,7 @@
     .project-finalist { background: #f6e6de; color: #9d5146; }
 
     @media (max-width: 720px) {
-        .two-card-scroll .pub-media-rotator,
-        .two-card-scroll .project-demo {
+        :is(.two-card-scroll, .selected-research) :is(.pub-media-rotator, .project-demo) {
             flex: 0 0 auto !important;
             width: 100% !important;
         }
