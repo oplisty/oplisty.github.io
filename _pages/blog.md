@@ -1,87 +1,43 @@
 ---
 permalink: /blog/
 title: "Blog"
-layout: archive
-author_profile: true
-stylesheets:
-  - /assets/css/home.css
+layout: default
 ---
-
-<h1 class="main-heading">Blog</h1>
-
-<p class="blog-intro">Notes, updates, and writing collected in one place.</p>
-
-<div class="blog-search-panel">
-  <label class="blog-search-panel__label" for="blog-search-input">Search posts</label>
-  <div class="blog-search-panel__input-wrap">
-    <input id="blog-search-input" class="blog-search-panel__input" type="search" placeholder="Search by title, excerpt, tag, or category" aria-label="Search blog posts">
-    <button id="blog-search-clear" class="blog-search-panel__clear" type="button">Clear</button>
-  </div>
-  <p id="blog-search-status" class="blog-search-panel__status" aria-live="polite"></p>
-</div>
-
 {% assign posts = site.blog | sort: 'date' | reverse %}
-
-{% if posts.size > 0 %}
-<div id="blog-card-list" class="blog-card-list">
+<header class="blog-intro section-heading">
+  <div>
+    <h1>Blog<span class="spark" aria-hidden="true">✦</span></h1>
+    <p>Notes on robot learning, diffusion models, and embodied AI.</p>
+    <div class="post-search" role="search">
+      <i class="fas fa-magnifying-glass" aria-hidden="true"></i>
+      <input id="blog-search-input" type="search" aria-label="Search posts" placeholder="Search posts, topics, or tags">
+      <button id="blog-search-clear" type="button" aria-label="Clear search"><i class="fas fa-xmark" aria-hidden="true"></i></button>
+    </div>
+  </div>
+  <img src="{{ '/images/robot-notes.webp' | relative_url }}" width="1200" height="533" alt="">
+</header>
+<div class="blog-bar">
+  <span id="blog-search-status" aria-live="polite">{{ posts.size }} posts</span>
+  <a href="{{ '/categories/' | relative_url }}">Topics</a>
+  <a href="{{ '/tags/' | relative_url }}">Tags</a>
+  <a href="{{ '/year-archive/' | relative_url }}">Archive</a>
+</div>
+<div class="post-list">
   {% for post in posts %}
-    {% assign category_list = post.categories | default: post.category %}
-    <article class="blog-card"
-      data-blog-search="{{ post.title | default: '' | downcase }} {{ post.excerpt | strip_html | default: '' | downcase }} {% if category_list %}{% if category_list.first %}{% for category in category_list %}{{ category | strip | downcase }} {% endfor %}{% else %}{{ category_list | downcase }}{% endif %}{% endif %} {% if post.tags %}{% for tag in post.tags %}{{ tag | downcase }} {% endfor %}{% endif %}">
-      {% if post.cover %}
-        <a class="blog-card__cover-link" href="{{ post.url | relative_url }}">
-          <img class="blog-card__cover" src="{{ post.cover | relative_url }}" alt="{{ post.title }} cover image">
-        </a>
-      {% endif %}
-      <div class="blog-card__content">
-        <div class="blog-card__meta-row">
-          {% if post.date %}
-            <span class="blog-card__date">{{ post.date | date: "%B %d, %Y" }}</span>
-          {% endif %}
-          {% if post.read_time %}
-            <span class="blog-card__reading-time"><i class="fa fa-clock-o" aria-hidden="true"></i> {% assign page = post %}{% include read-time.html %}</span>
-          {% endif %}
-        </div>
-
-        <h2 class="blog-card__title">
-          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
-        </h2>
-
-        {% if post.category or post.categories %}
-          <div class="blog-card__taxonomies">
-            {% if category_list %}
-              {% unless category_list.first %}
-                {% assign category_list = category_list | split: ',' %}
-              {% endunless %}
-              {% for category in category_list %}
-                <span class="blog-card__chip blog-card__chip--category">{{ category | strip }}</span>
-              {% endfor %}
-            {% endif %}
-          </div>
-        {% endif %}
-
-        {% if post.tags %}
-          <div class="blog-card__taxonomies">
-            {% for tag in post.tags %}
-              <span class="blog-card__chip blog-card__chip--tag">#{{ tag }}</span>
-            {% endfor %}
-          </div>
-        {% endif %}
-
-        {% if post.excerpt %}
-          <p class="blog-card__excerpt">{{ post.excerpt | strip_html | truncate: 180 }}</p>
-        {% endif %}
-        <a class="blog-card__link" href="{{ post.url | relative_url }}">Read more</a>
+  {% capture keywords %}{{ post.title }} {{ post.excerpt | strip_html }} {{ post.categories | join: ' ' }} {{ post.tags | join: ' ' }}{% endcapture %}
+  <article class="blog-card" data-blog-search="{{ keywords | downcase | escape }}">
+    <div>
+      <div class="post-meta">
+        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>
+        <span>{{ post.categories | first | replace: '-', ' ' }}</span>
+        {% if post.read_time %}<span>{% include read-time.html %}</span>{% endif %}
       </div>
-    </article>
+      <h2 lang="zh-CN"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+      <p lang="zh-CN">{{ post.excerpt | strip_html }}</p>
+    </div>
+    {% if post.cover %}<img src="{{ post.cover | relative_url }}" alt="" loading="lazy">{% endif %}
+  </article>
   {% endfor %}
 </div>
-<div id="blog-search-empty" class="blog-empty-state" hidden>
-  <p>No posts match your search.</p>
-</div>
-<script src="{{ '/assets/js/blog-search.js' | relative_url }}"></script>
-{% else %}
-<div class="blog-empty-state">
-  <p>No blog posts yet.</p>
-</div>
-{% endif %}
+<p id="blog-search-empty" hidden>No posts match your search.</p>
+<script src="{{ '/assets/js/blog-search.js' | relative_url }}" defer></script>

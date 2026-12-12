@@ -1,10 +1,8 @@
 ---
 permalink: /
-layout: research-home
+layout: default
 title: Zepeng Lin
 excerpt: "Embodied AI and robot learning at South China University of Technology. Research, publications, projects, and notes by Zepeng Lin."
-stylesheets:
-  - /assets/css/research-home.css
 redirect_from:
   - /about/
   - /about.html
@@ -249,48 +247,7 @@ redirect_from:
 <div class="publication-view" id="publications-panel" role="tabpanel" aria-labelledby="publications" tabindex="0" hidden>
 <p class="card-scroll-hint" id="publications-scroll-hint">3 publications · Scroll to explore ↓</p>
 <div id="publications-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="publications" aria-describedby="publications-scroll-hint">
-<div class="publication-card">
-  <div class="work-row">
-    <div class="pub-media-rotator">
-      <img src="images/stableworld-teaser.png" alt="Stable World teaser">
-    </div>
-    <div>
-      <strong>DreamTamer: From Lucky Samples to Reliable Futures in Action-Conditioned World Models</strong><br>
-      <i class="authors">
-        Haobo Li, Yanhong Zeng, Zeyu Lou,
-        <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>,
-        Haoran Qian, Qin Zhao, Zhihao Xie, Zhipeng Zhang.
-      </i><br>
-      An action-conditioned world model trained with reinforcement learning to keep embodied simulation stable.
-      <br>
-      <b><i class="venue">ICLR 2027 (In Submission) &nbsp;</i></b>
-    </div>
-  </div>
-</div>
-
-{% include embodiedsmith-card.html %}
-
-<div class="publication-card">
-  <div class="work-row">
-    <div class="pub-media-rotator">
-      <img src="images/coco/teaser_mk1.png" alt="CoCo teaser figure">
-    </div>
-    <div>
-      <strong>CoCo: Code as CoT for Text-to-Image Preview and Rare Concept Generation</strong><br>
-      <i class="authors">
-        Haodong Li, Chunmei Qing<sup>*</sup>, Huanyu Zhang, Dongzhi Jiang, Yihang Zou, Hongbo Peng, Dingming Li, Yuhong Dai,
-        <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>,
-        Juanxi Tian, Yi Zhou, Siqi Dai, Jingwei Wu, Pheng-Ann Heng<sup>*</sup>.
-      </i><br>
-      <i class="author-roles"><sup>*</sup>Corresponding author.</i><br>
-      We propose a code-driven reasoning framework that renders executable scene layouts as deterministic visual drafts before refining them into high-fidelity text-to-image results. We also introduce CoCo-10K for learning structured draft-to-final image refinement.
-      <br>
-      <b><i class="venue">ECCV 2026 (Accepted)</i></b>
-      <br>
-      <a class="pub-badge pub-badge-arxiv" href="https://arxiv.org/abs/2603.08652" target="_blank">arXiv:2603.08652</a>
-    </div>
-  </div>
-</div>
+{% include publication-list.html %}
 </div>
 </div>
 

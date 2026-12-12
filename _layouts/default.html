@@ -1,31 +1,53 @@
 ---
 layout: compress
 ---
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="en">
   <head>
     {% include head.html %}
-    {% include head/custom.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/research-home.css' | relative_url }}">
+    {% unless page.url == '/' %}
+      <link rel="stylesheet" href="{{ '/assets/css/reading.css' | relative_url }}">
+    {% endunless %}
+    <link rel="icon" href="{{ '/images/favicon.ico' | relative_url }}">
+    <meta name="theme-color" content="#fdfbf7">
   </head>
-
-  <body>
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
+  <body id="top"{% unless page.url == '/' %} class="subpage"{% endunless %}>
+    {% assign home = '/' | relative_url %}
+    {% if page.url == '/' %}{% assign home = '#top' %}{% endif %}
+    {% if page.collection == 'blog' or page.url == '/blog/' or page.url == '/tags/' or page.url == '/categories/' or page.url == '/year-archive/' %}
+      {% assign current_section = 'Blog' %}
+    {% elsif page.collection == 'publications' or page.url == '/publications/' %}
+      {% assign current_section = 'Research' %}
+    {% endif %}
+    <header class="home-header">
+      <div class="wrap">
+        <a class="home-brand" href="{{ home }}">
+          <img src="{{ site.author.avatar | prepend: '/images/' | relative_url }}" width="40" height="40" alt="">
+          <span>Oplisty<span class="brand-dot">.</span></span>
+        </a>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="home-nav" aria-label="Menu" type="button">
+          <i class="fas fa-bars" aria-hidden="true"></i>
+        </button>
+        <nav id="home-nav" aria-label="Main">
+          <a href="{{ home }}"{% if page.url == "/" %} aria-current="location"{% endif %}>About</a>
+          {% for item in site.data.navigation.main %}
+            <a href="{{ item.url | relative_url }}"{% if item.title == current_section %} aria-current="page"{% endif %}{% if item.title == "CV" %} class="resume-link" target="_blank" rel="noopener"{% endif %}>
+              {{ item.title }}{% if item.title == "CV" %} <i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i>{% endif %}
+            </a>
+          {% endfor %}
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="main">{{ content }}</main>
+    <footer class="wrap home-footer">
+      {% include footer.html %}
+      <a href="https://www.google.com/maps/search/?api=1&amp;query={{ site.author.location | url_encode }}"><i class="fas fa-location-dot" aria-hidden="true"></i> Guangzhou, China</a>
+      <a href="{{ '/sitemap/' | relative_url }}">Sitemap</a>
+      <a href="#top">Back to top ↑</a>
+    </footer>
+    <script src="{{ '/assets/js/research-home.js' | relative_url }}?v=2" defer></script>
+    {% include analytics.html %}
+    {% if page.comments %}{% include comments-providers/scripts.html %}{% endif %}
   </body>
 </html>

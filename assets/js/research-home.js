@@ -16,6 +16,7 @@
     }
   });
 
+  if (document.body.classList.contains('subpage')) return;
   const sections = Array.from(nav.querySelectorAll('a[href*="#"]'), (link) => ({
     link,
     target: document.getElementById(link.hash.slice(1)),

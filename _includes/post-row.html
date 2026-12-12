@@ -1,0 +1,9 @@
+{% assign post_path = post.url %}
+{% assign suffix = post_path | slice: -1 %}
+{% unless suffix == '/' or post_path contains '.' %}
+  {% assign post_path = post_path | append: '.html' %}
+{% endunless %}
+<a class="post-row" href="{{ post_path | relative_url }}">
+  {% if post.date %}<time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %d, %Y" }}</time>{% endif %}
+  <span>{{ post.title }}</span>
+</a>

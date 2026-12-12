@@ -1,95 +1,48 @@
 ---
 layout: default
 ---
-
-{% include base_path %}
-
-{% if page.header.overlay_color or page.header.overlay_image or page.header.image %}
-  {% include page__hero.html %}
-{% endif %}
-
-{% if page.url != "/" and site.breadcrumbs %}
-  {% unless paginator %}
-    {% include breadcrumbs.html %}
-  {% endunless %}
-{% endif %}
-
-<div id="main" role="main">
-  {% include sidebar.html %}
-
-  <article class="page" itemscope itemtype="http://schema.org/CreativeWork">
-    {% if page.title %}<meta itemprop="headline" content="{{ page.title | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.excerpt %}<meta itemprop="description" content="{{ page.excerpt | markdownify | strip_html | strip_newlines | escape_once }}">{% endif %}
-    {% if page.date %}<meta itemprop="datePublished" content="{{ page.date | date: "%B %d, %Y" }}">{% endif %}
-    {% if page.modified %}<meta itemprop="dateModified" content="{{ page.modified | date: "%B %d, %Y" }}">{% endif %}
-
-    <div class="page__inner-wrap">
-      {% unless page.header.overlay_color or page.header.overlay_image %}
-        <header>
-          {% if page.title %}<h1 class="page__title" itemprop="headline">{{ page.title | markdownify | remove: "<p>" | remove: "</p>" }}</h1>{% endif %}
-          {% if page.read_time %}
-            <p class="page__meta"><i class="fa fa-clock-o" aria-hidden="true"></i> {% include read-time.html %}</p>
-          {% endif %}
-        {% if page.modified %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.modified | date: "%Y-%m-%d" }}">{{ page.modified | date: "%B %d, %Y" }}</time></p>
-        {% endif %}
-        
-        {% if page.collection == 'teaching' %}
-          <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.venue and page.date %}
-          <p>Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
-        {% elsif page.date %}
-          <p class="page__date"><strong><i class="fa fa-fw fa-calendar" aria-hidden="true"></i> {{ site.data.ui-text[site.locale].date_label | default: "Published:" }}</strong> <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | default: "1900-01-01" | date: "%B %d, %Y" }}</time></p>
-        {% endif %}    
-        </header>
-      {% endunless %}
-
-      <section class="page__content" itemprop="text">
-        {{ content }}
-
-        {% if page.citation and page.paperurl and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a> | <a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.citation and page.paperurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.paperurl }}">Download Paper</a></p>
-        {% elsif page.citation and page.slidesurl %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}<br /><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% elsif page.citation %}
-          <p style="font-size: smaller">Recommended citation: {{ page.citation }}</p>
-        {% elsif page.slidesurl %}
-          <p style="font-size: smaller"><a href="{{ page.slidesurl }}">Download Slides</a></p>
-        {% endif %}
-
-        {% if page.link %}<div><a href="{{ page.link }}" class="btn">{{ site.data.ui-text[site.locale].ext_link_label | default: "Direct Link" }}</a></div>{% endif %}
-      </section>
-
-      <footer class="page__meta">
-        {% if site.data.ui-text[site.locale].meta_label %}
-          <h4 class="page__meta-title">{{ site.data.ui-text[site.locale].meta_label }}</h4>
-        {% endif %}
-        {% include page__taxonomy.html %}
-      </footer>
-
-      {% if page.share %}{% include social-share.html %}{% endif %}
-
-      {% include post_pagination.html %}
-    </div>
-
-    {% if site.comments.provider and page.comments %}
-      {% include comments.html %}
+<article class="reader{% if page.collection == 'blog' %} blog-post{% endif %}" itemscope itemtype="https://schema.org/CreativeWork">
+  <header class="reader-heading">
+    {% if page.collection == 'blog' %}
+      <a href="{{ '/blog/' | relative_url }}">← Blog</a>
+    {% elsif page.collection == 'publications' %}
+      <a href="{{ '/publications/' | relative_url }}">← Publications</a>
+    {% else %}
+      <a href="{{ '/' | relative_url }}">← Home</a>
     {% endif %}
-  </article>
-
-  {% comment %}<!-- only show related on a post page when not disabled -->{% endcomment %}
-  {% if page.id and page.related and site.related_posts.size > 0 %}
-    <div class="page__related">
-      {% if site.data.ui-text[site.locale].related_label %}
-        <h4 class="page__related-title">{{ site.data.ui-text[site.locale].related_label | default: "You May Also Enjoy" }}</h4>
-      {% endif %}
-      <div class="grid__wrapper">
-        {% for post in site.related_posts limit:4 %}
-          {% include archive-single.html type="grid" %}
-        {% endfor %}
-      </div>
+    <h1 itemprop="headline"{% if page.collection == 'blog' %} lang="zh-CN"{% endif %}>{{ page.title }}</h1>
+    <div class="post-meta">
+      {% if page.venue %}<strong>{{ page.venue }}</strong>{% endif %}
+      {% if page.date %}<time itemprop="datePublished" datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%B %d, %Y" }}</time>{% endif %}
+      {% if page.modified %}<time itemprop="dateModified" datetime="{{ page.modified | date_to_xmlschema }}">Updated {{ page.modified | date: "%B %d, %Y" }}</time>{% endif %}
+      {% if page.read_time %}<span>{% include read-time.html %}</span>{% endif %}
+      {% if page.categories.first and page.collection == 'blog' %}<a href="{{ '/categories/' | relative_url }}#{{ page.categories.first | slugify }}">{{ page.categories.first | replace: '-', ' ' }}</a>{% endif %}
     </div>
+    {% if page.link %}<a href="{{ page.link }}" class="pub-badge pub-badge-arxiv">{% if page.link contains 'arxiv.org' %}arXiv ↗{% else %}Direct link ↗{% endif %}</a>{% endif %}
+    {% if page.paperurl %}<a href="{{ page.paperurl }}" class="pub-badge">Paper (PDF) ↗</a>{% endif %}
+    {% if page.slidesurl %}<a href="{{ page.slidesurl }}" class="pub-badge">Slides ↗</a>{% endif %}
+  </header>
+  {% if page.collection == 'blog' %}
+    <details class="outline" hidden>
+      <summary>On this page</summary>
+      <nav aria-label="Article sections" lang="zh-CN"></nav>
+    </details>
   {% endif %}
-</div>
+  <div class="reader-body">
+    {% if page.header.teaser %}<img class="paper-teaser" src="{{ page.header.teaser | relative_url }}" alt="{{ page.title | escape }}">{% endif %}
+    <section class="page__content" itemprop="text"{% if page.collection == 'blog' %} lang="zh-CN"{% endif %}>
+      {{ content }}
+    </section>
+    {% if page.citation %}<aside class="citation"><strong>Recommended citation</strong><p>{{ page.citation }}</p></aside>{% endif %}
+    {% if page.collection == 'blog' %}{% include page__taxonomy.html %}{% endif %}
+    {% if page.share %}{% include social-share.html %}{% endif %}
+    {% if page.previous or page.next %}
+      <nav class="post-links" aria-label="More posts">
+        {% if page.previous %}<a href="{{ page.previous.url | relative_url }}">← Previous <strong>{{ page.previous.title }}</strong></a>{% endif %}
+        {% if page.next %}<a href="{{ page.next.url | relative_url }}">Next → <strong>{{ page.next.title }}</strong></a>{% endif %}
+      </nav>
+    {% endif %}
+    {% if site.comments.provider and page.comments %}{% include comments.html %}{% endif %}
+  </div>
+</article>
+{% if page.collection == 'blog' %}<script src="{{ '/assets/js/outline.js' | relative_url }}"></script>{% endif %}
