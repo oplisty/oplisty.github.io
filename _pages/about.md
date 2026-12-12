@@ -1,100 +1,43 @@
 ---
 permalink: /
-author_profile: true
+layout: research-home
+title: Zepeng Lin
+excerpt: "Embodied AI and robot learning at South China University of Technology. Research, publications, projects, and notes by Zepeng Lin."
 stylesheets:
-  - /assets/css/home.css?v=20261209-2
-redirect_from: 
+  - /assets/css/research-home.css
+redirect_from:
   - /about/
   - /about.html
 ---
-<h1 class="main-heading">Hi there <img src="images/Hi.gif" width="40px"> Welcome to my Homepage!</h1>
+<section class="intro" aria-labelledby="name">
+  <div class="intro-copy">
+    <h1 id="name">{{ site.author.name }}<span class="spark" aria-hidden="true">✦</span></h1>
+    <p>I'm a sophomore at <a href="https://www.scut.edu.cn/new/">{{ site.author.employer }}</a>. I study <strong>embodied AI</strong>, with a focus on scaling simulation data and closing the sim-to-real gap in robot learning.</p>
+    <p>Feel free to reach out about collaborations or opportunities.</p>
+    <div class="contact-links">
+      <a href="mailto:{{ site.author.email }}"><i class="fas fa-envelope" aria-hidden="true"></i>Email</a>
+      <a href="{{ site.author.googlescholar | escape }}"><i class="fas fa-graduation-cap" aria-hidden="true"></i>Google Scholar</a>
+      <a href="https://github.com/oplisty"><i class="fab fa-github" aria-hidden="true"></i>GitHub</a>
+    </div>
+  </div>
+  <img class="intro-art" src="{{ '/images/robot-at-sunset.webp' | relative_url }}" alt="A little robot watching the sunset over the mountains" fetchpriority="high">
+</section>
 
-Hi! I am Zepeng Lin , A Sophomore at [South China University of Technology](https://www.scut.edu.cn/new/), diving into the research of Embodied AI, especially focusing on how to narrow down the sim-to-real gap and scale up simulation data for robotic learning.
-
-Feel free to reach out if you are interested in collaboration or potential opportunities.
-
-News
----------------
-<div class="news-box">
-  <ul class="news-list">
-
-<li><span class="news-date"><em>2026.12</em></span> 🎉🎉🥉 Our team placed <strong>3rd worldwide in the finals</strong> of <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>.</li>
-
-<li><span class="news-date"><em>2026.05</em></span> 🎉🎉 <strong>ECCV +1</strong>! Our paper <strong>CoCo</strong> was accepted to ECCV 2026.</li>
-
-<li><span class="news-date"><em>2025.11</em></span> 🎉🎉 I won the first prise in <strong><a href="https://www.cms.org.cn/Home/comp/comp_details/id/1434.html">The Chinese Mathematics Competitions for College Students</a></strong> (Top 6%).</li>
-
-<li><span class="news-date"><em>2025.05</em></span> 🎉🎉 I won Meritorious Winner in <strong><a href="https://www.comap.com/contests/mcm-icm">Mathematical Contest in Modeling</a></strong> (Top 6%).</li>
-
-<li><span class="news-date"><em>2024.09</em></span> 🎉🎉 I began my studies at SCUT.</li>
-
+<section class="updates" aria-labelledby="news">
+  <h2 id="news">News</h2>
+  <ul class="timeline">
+    <li><time datetime="2026-12">Dec 2026</time><span>🎉🎉🥉 Our team placed <strong>3rd worldwide in the finals</strong> of <a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a>.</span></li>
+    <li><time datetime="2026-05">May 2026</time><span>Our paper <a href="https://arxiv.org/abs/2603.08652">CoCo</a> was accepted to <strong>ECCV 2026</strong>.</span></li>
+    <li><time datetime="2025-11">Nov 2025</time><span>I won <strong>first prize</strong> in <a href="https://www.cms.org.cn/Home/comp/comp_details/id/1434.html">The Chinese Mathematics Competitions for College Students</a> (Top 6%).</span></li>
   </ul>
-</div>
-
-Research Experience
---------------
-
-<div class="experience-container research-experience-scroll">
-
-  <div class="experience-card">
-      <img src="images/iiis-emblem.png" alt="IIIS institute emblem" class="experience-logo">
-      <div class="experience-info">
-          <strong><a href="https://iiis.tsinghua.edu.cn/" target="_blank">Tsinghua University Institute for Interdisciplinary Information Sciences (IIIS)</a></strong><br>
-          <em>2026.11 - Present</em><br>
-          Research project supervised by <a href="https://www.mengdixu.me/" target="_blank"><em>Mengdi Xu</em></a>, in cooperation with <a href="https://jedward225.github.io/" target="_blank"><em>Jiajun Liu</em></a><br>
-          <span style="color:#888;">Research on Embodied AI and robotic learning.</span>
-      </div>
-  </div>
-
-  <div class="experience-card">
-      <img src="images/HKUST.png" alt="HKUST logo" class="experience-logo">
-      <div class="experience-info">
-          <strong>HKUST</strong><br>
-          <em>2026.07 - Present</em><br>
-          Robotic Learning Intern cooperate with <a href="https://songwxuan.github.io/"><em>Wenxuan Song</em></a><br>
-          <span style="color:#888;">Main contribution: Responsible for generating large-scale robot memory datasets and contributing to the pretraining of robotic memory capabilities. Also led the design of a benchmark to evaluate the error-recovery capabilities of Vision-Language-Action (VLA) models in mobile manipulation tasks.</span>
-      </div>
-  </div>
-
-  <div class="experience-card">
-      <img src="images/pku.png" alt="Peking University logo" class="experience-logo">
-      <div class="experience-info">
-          <strong>Peking University</strong><br>
-          <em>2026.03 - 2026.07</em><br>
-          Robotic Learning Intern cooperate with <a href="https://yuechen0614.github.io/"><em>Yue Chen</em></a><br>
-          <span style="color:#888;">Main contribution: teaching hotpot robots to understand human emotions.</span>
-      </div>
-  </div>
-
-  <div class="experience-card">
-      <img src="images/scut.jpg" alt="South China University of Technology logo" class="experience-logo">
-      <div class="experience-info">
-          <strong>South China University of Technology</strong><br>
-          <em>2025.04 - 2026.03</em><br>
-          Robotic Learning Intern advised by <a href="https://zhuanghp.github.io/"><em>Huiping Zhuang</em></a><br>
-          <span style="color:#888;">Research on Embodied AI and robotic learning.</span>
-      </div>
-  </div>
-
-</div>
-
-
-Industry Experience
---------------
-
-<div class="experience-container">
-
-  <div class="experience-card">
-      <img src="images/lightwheel.png" alt="Lightwheel ai logo" class="experience-logo">
-      <div class="experience-info">
-          <strong>Lightwheel AI</strong><br>
-          <em>2026.03 - 2026.07</em><br>
-          Robotic Learning Intern cooperate with <a href="https://yuechen0614.github.io/"><em>Yue Chen</em></a><br>
-          <span style="color:#888;">Main contribution: Responsible for building the simulation infra and training mobile operation end-to-end VLA.</span>
-      </div>
-  </div>
-
-</div>
+  <details class="older-news">
+    <summary><span class="expand-label">View all</span><span class="collapse-label">Show less</span> <i class="fas fa-chevron-down" aria-hidden="true"></i></summary>
+    <ul class="timeline">
+      <li><time datetime="2025-05">May 2025</time><span>I received the Meritorious Winner award in the <a href="https://www.comap.com/contests/mcm-icm">Mathematical Contest in Modeling</a> (Top 6%).</span></li>
+      <li><time datetime="2024-09">Sep 2024</time><span>I began my studies at SCUT.</span></li>
+    </ul>
+  </details>
+</section>
 
 
 <!-- Publications
@@ -307,20 +250,20 @@ Industry Experience
 <p class="card-scroll-hint" id="publications-scroll-hint">3 publications · Scroll to explore ↓</p>
 <div id="publications-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="publications" aria-describedby="publications-scroll-hint">
 <div class="publication-card">
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <img src="images/stableworld-teaser.png" alt="Stable World teaser" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
+  <div class="work-row">
+    <div class="pub-media-rotator">
+      <img src="images/stableworld-teaser.png" alt="Stable World teaser">
     </div>
     <div>
       <strong>DreamTamer: From Lucky Samples to Reliable Futures in Action-Conditioned World Models</strong><br>
-      <i style="font-size: 13px;">
+      <i class="authors">
         Haobo Li, Yanhong Zeng, Zeyu Lou,
-        <a href="https://oplisty.github.io/" target="_blank"><strong>ZePeng Lin</strong></a>,
+        <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>,
         Haoran Qian, Qin Zhao, Zhihao Xie, Zhipeng Zhang.
       </i><br>
       An action-conditioned world model trained with reinforcement learning to keep embodied simulation stable.
       <br>
-      <b><i style="color:#83a1c7;">ICLR 2027 (In Submission) &nbsp;</i></b>
+      <b><i class="venue">ICLR 2027 (In Submission) &nbsp;</i></b>
     </div>
   </div>
 </div>
@@ -328,21 +271,21 @@ Industry Experience
 {% include embodiedsmith-card.html %}
 
 <div class="publication-card">
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <img src="images/coco/teaser_mk1.png" alt="CoCo teaser figure" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
+  <div class="work-row">
+    <div class="pub-media-rotator">
+      <img src="images/coco/teaser_mk1.png" alt="CoCo teaser figure">
     </div>
     <div>
       <strong>CoCo: Code as CoT for Text-to-Image Preview and Rare Concept Generation</strong><br>
-      <i style="font-size: 13px;">
+      <i class="authors">
         Haodong Li, Chunmei Qing<sup>*</sup>, Huanyu Zhang, Dongzhi Jiang, Yihang Zou, Hongbo Peng, Dingming Li, Yuhong Dai,
-        <a href="https://oplisty.github.io/" target="_blank"><strong>ZePeng Lin</strong></a>,
+        <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>,
         Juanxi Tian, Yi Zhou, Siqi Dai, Jingwei Wu, Pheng-Ann Heng<sup>*</sup>.
       </i><br>
-      <i style="font-size: 11px; color: #6b7280;"><sup>*</sup>Corresponding author.</i><br>
+      <i class="author-roles"><sup>*</sup>Corresponding author.</i><br>
       We propose a code-driven reasoning framework that renders executable scene layouts as deterministic visual drafts before refining them into high-fidelity text-to-image results. We also introduce CoCo-10K for learning structured draft-to-final image refinement.
       <br>
-      <b><i style="color:#83a1c7;">ECCV 2026 (Accepted)</i></b>
+      <b><i class="venue">ECCV 2026 (Accepted)</i></b>
       <br>
       <a class="pub-badge pub-badge-arxiv" href="https://arxiv.org/abs/2603.08652" target="_blank">arXiv:2603.08652</a>
     </div>
@@ -352,18 +295,82 @@ Industry Experience
 </div>
 
 
+<h2 id="research-experience"><span id="experience"></span>Research Experience</h2>
+
+<div class="experience-container two-card-scroll" tabindex="0" role="region" aria-labelledby="research-experience">
+
+  <div class="experience-card">
+      <img src="images/iiis-emblem.png" alt="IIIS institute emblem" class="experience-logo">
+      <div class="experience-info">
+          <strong><a href="https://iiis.tsinghua.edu.cn/" target="_blank">Tsinghua University Institute for Interdisciplinary Information Sciences (IIIS)</a></strong><br>
+          <em>2026.11 – Present</em><br>
+          Research project supervised by <a href="https://www.mengdixu.me/" target="_blank"><em>Mengdi Xu</em></a>, in cooperation with <a href="https://jedward225.github.io/" target="_blank"><em>Jiajun Liu</em></a><br>
+          <span class="experience-description">Research on Embodied AI and robotic learning.</span>
+      </div>
+  </div>
+
+  <div class="experience-card">
+      <img src="images/HKUST.png" alt="HKUST logo" class="experience-logo">
+      <div class="experience-info">
+          <strong>HKUST</strong><br>
+          <em>2026.07 – Present</em><br>
+          Robot Learning Intern working with <a href="https://songwxuan.github.io/"><em>Wenxuan Song</em></a><br>
+          <span class="experience-description">Main contribution: Responsible for generating large-scale robot memory datasets and contributing to the pretraining of robotic memory capabilities. Also led the design of a benchmark to evaluate the error-recovery capabilities of Vision-Language-Action (VLA) models in mobile manipulation tasks.</span>
+      </div>
+  </div>
+
+  <div class="experience-card">
+      <img src="images/pku.png" alt="Peking University logo" class="experience-logo">
+      <div class="experience-info">
+          <strong>Peking University</strong><br>
+          <em>2026.03 – 2026.07</em><br>
+          Robot Learning Intern working with <a href="https://yuechen0614.github.io/"><em>Yue Chen</em></a><br>
+          <span class="experience-description">Main contribution: teaching hotpot robots to understand human emotions.</span>
+      </div>
+  </div>
+
+  <div class="experience-card">
+      <img src="images/scut.jpg" alt="South China University of Technology logo" class="experience-logo">
+      <div class="experience-info">
+          <strong>South China University of Technology</strong><br>
+          <em>2025.04 – 2026.03</em><br>
+          Robot Learning Intern advised by <a href="https://zhuanghp.github.io/"><em>Huiping Zhuang</em></a><br>
+          <span class="experience-description">Research on Embodied AI and robotic learning.</span>
+      </div>
+  </div>
+
+</div>
+
+
+Industry Experience
+--------------
+
+<div class="experience-container">
+
+  <div class="experience-card">
+      <img src="images/lightwheel.png" alt="Lightwheel ai logo" class="experience-logo">
+      <div class="experience-info">
+          <strong>Lightwheel AI</strong><br>
+          <em>2026.03 – 2026.07</em><br>
+          Robot Learning Intern working with <a href="https://yuechen0614.github.io/"><em>Yue Chen</em></a><br>
+          <span class="experience-description">Main contribution: Responsible for building the simulation infra and training mobile operation end-to-end VLA.</span>
+      </div>
+  </div>
+
+</div>
+
 Projects
 --------
 <p class="card-scroll-hint" id="projects-scroll-hint">4 projects · Scroll to explore ↓</p>
 <div id="projects-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="projects" aria-describedby="projects-scroll-hint">
 <div class="project-card" data-category="project">
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" data-interval="4000" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <img src="images/roboprep.png" alt="RoboPrep UI screenshot" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
+  <div class="work-row">
+    <div class="pub-media-rotator" data-interval="4000">
+      <img src="images/roboprep.png" alt="RoboPrep UI screenshot">
     </div>
     <div>
       <strong>RoboPrep</strong><br>
-      <i style="font-size: 13px;">
+      <i class="authors">
         <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>.
       </i><br>
       An embodied AI interview preparation platform: curated interview questions and knowledge base, an ML coding judge, and company intelligence for robotics roles.
@@ -373,53 +380,53 @@ Projects
   </div>
 </div>
 
-<div class="project-card" data-category="project"> 
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" data-interval="4000" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <img src="images/autodatagen.png" alt="AutoDataGen" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
-      <video src="downloads/autodatagen.mp4?v=3" muted playsinline style="width: 320px; height: 180px; object-fit: contain; margin: 0 auto;"></video>
+<div class="project-card" data-category="project">
+  <div class="work-row">
+    <div class="pub-media-rotator" data-interval="4000">
+      <img src="images/autodatagen.png" alt="AutoDataGen">
+      <video src="downloads/autodatagen.mp4?v=3" muted playsinline></video>
     </div>
-    <div> 
+    <div>
       <strong>AutoDataGen</strong><br>
       Responsible for adapting curobo to different robots and generating simulation data for mobile manipulation robots, including curobo and IK adaptation for various mobile-base robots (e.g., G1, X7s) and development of corresponding adapters. Built IsaacLab gym environments and wrote environment registration code for different robots, covering three actuation modes (e.g., absolute and relative joint-angle control). Also fixed the IsaacLab platform bug where PhysX and USD misalignment caused curobo collision-avoidance failures.
-      <br> 
+      <br>
       <a class="pub-badge pub-badge-github" href="https://github.com/LightwheelAI/AutoDataGen"><i class="fab fa-github"></i>GitHub</a>
     </div>
-  </div> 
+  </div>
 </div>
 
-<div class="project-card" data-category="project"> 
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" data-interval="4000" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <video src="downloads/graphrl-fleet.mp4" autoplay muted loop playsinline style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;"></video>
+<div class="project-card" data-category="project">
+  <div class="work-row">
+    <div class="pub-media-rotator" data-interval="4000">
+      <video src="downloads/graphrl-fleet.mp4" autoplay muted loop playsinline></video>
     </div>
-    <div> 
+    <div>
       <strong>GraphRL-Fleet</strong><br>
-      <i style="font-size: 13px;">
+      <i class="authors">
         <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>, Guanyu Xin, Yuxuan Xue.
       </i><br>
      A research-oriented repository for dynamic scheduling of new energy logistics fleets, featuring a graph-based simulation engine, Guangzhou Panyu district real road-network data, online heuristic and Q-learning policies, an offline MILP baseline, a FastAPI backend, and a web visualization frontend.
-      <br> 
+      <br>
       <a class="pub-badge pub-badge-github" href="https://github.com/oplisty/GraphRL-Fleet"><i class="fab fa-github"></i>GitHub</a>
     </div>
-  </div> 
+  </div>
 </div>
 
-<div class="project-card" data-category="project"> 
-  <div style="display: flex; align-items: center;">
-    <div class="pub-media-rotator" data-interval="4000" style="position: relative; width: 320px; height: 180px; margin-right: 20px; border-radius: 8px; overflow: hidden; flex: 0 0 auto;">
-      <img src="images/2.png" alt="WowPage" style="width: 320px; height: 180px; object-fit: contain; display: block; margin: 0 auto;">
+<div class="project-card" data-category="project">
+  <div class="work-row">
+    <div class="pub-media-rotator" data-interval="4000">
+      <img src="images/2.png" alt="WowPage">
     </div>
-    <div> 
+    <div>
       <strong>HW4openclass</strong><br>
-      <i style="font-size: 13px;">
+      <i class="authors">
         <a href="https://oplisty.github.io/" target="_blank"><strong>Zepeng Lin</strong></a>.
       </i><br>
       Summary of answers to publicly available foreign courses that have been studied.
-      <br> 
+      <br>
       <a class="pub-badge pub-badge-github" href="https://github.com/oplisty/HW4openclass"><i class="fab fa-github"></i>GitHub</a>
     </div>
-  </div> 
+  </div>
 </div>
 
 
@@ -429,23 +436,10 @@ Projects
 Awards
 --------
 - *2026.12*, <strong>3rd Place Worldwide (Finals)</strong>, <strong><a href="https://robosyn-bench.net/" target="_blank" rel="noopener noreferrer">RoboSynChallenge @ NeurIPS 2026</a></strong>.
-- *2025.11*, The first prise in <strong><a href="https://www.cms.org.cn/Home/comp/comp_details/id/1434.html">The Chinese Mathematics Competitions for College Students</a></strong> (Top 6%).
+- *2025.11*, First prize in <strong><a href="https://www.cms.org.cn/Home/comp/comp_details/id/1434.html">The Chinese Mathematics Competitions for College Students</a></strong> (Top 6%).
 - *2025.05*, Meritorious Winner in <strong><a href="https://www.comap.com/contests/mcm-icm">Mathematical Contest in Modeling</a></strong> (Top 6%).
-
-
-
-Services
---------
-- 
-
-
-
-Talks
---------
-- 
 
 <script src="/assets/js/pub_media_rotator.js"></script>
 <script src="{{ '/assets/js/publication-tabs.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/card-scroll.js' | relative_url }}" defer></script>
 <script src="{{ '/assets/js/project-demo.js' | relative_url }}" defer></script>
-<script src="/assets/js/click-confetti.js"></script>

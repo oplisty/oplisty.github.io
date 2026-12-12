@@ -4,26 +4,20 @@ main:
   - title: "News"
     url: "/#news"
 
+  - title: "Research"
+    url: "/#selected-research"
+
   - title: "Experience"
-    url: "/#experience"
+    url: "/#research-experience"
 
-  - title: "Blog"
-    url: "/blog/"
-
-  - title: "Pub"
-    url: "/#publications"
-
-  - title: "Project"
+  - title: "Projects"
     url: "/#projects"
 
   - title: "Awards"
     url: "/#awards"
 
-  - title: "Services"
-    url: "/#services"
-    
-  - title: "Talks"
-    url: "/#talks"
+  - title: "Blog"
+    url: "/blog/"
     
   # - title: "CV-En"
   #   url: "/files/weidongtang_resume.pdf"
