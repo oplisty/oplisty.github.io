@@ -20,6 +20,7 @@ layout: default
     </div>
     {% if page.link %}<a href="{{ page.link }}" class="pub-badge pub-badge-arxiv">{% if page.link contains 'arxiv.org' %}arXiv ↗{% else %}Direct link ↗{% endif %}</a>{% endif %}
     {% if page.paperurl %}<a href="{{ page.paperurl }}" class="pub-badge">Paper (PDF) ↗</a>{% endif %}
+    {% if page.github_url %}{% include github-badge.html url=page.github_url %}{% endif %}
     {% if page.slidesurl %}<a href="{{ page.slidesurl }}" class="pub-badge">Slides ↗</a>{% endif %}
   </header>
   {% if page.collection == 'blog' %}

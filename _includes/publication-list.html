@@ -36,8 +36,10 @@
       <br>
       <b><i class="venue">ECCV 2026 (Accepted)</i></b>
       <br>
-      <a class="pub-badge" href="{{ '/publication/2026-03-09-coco-code-as-cot.html' | relative_url }}">Overview</a>
-      <a class="pub-badge pub-badge-arxiv" href="https://arxiv.org/abs/2603.08652" target="_blank">arXiv:2603.08652</a>
+      {% assign coco = site.publications | where: 'permalink', '/publication/2026-03-09-coco-code-as-cot' | first %}
+      <a class="pub-badge" href="{{ coco.url | append: '.html' | relative_url }}">Overview</a>
+      <a class="pub-badge pub-badge-arxiv" href="{{ coco.link }}" target="_blank">arXiv:2603.08652</a>
+      {% include github-badge.html url=coco.github_url %}
     </div>
   </div>
 </div>
