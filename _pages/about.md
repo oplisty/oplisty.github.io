@@ -240,12 +240,13 @@ redirect_from:
   </span>
 </h2>
 <div class="selected-research publication-view" id="selected-research-panel" role="tabpanel" aria-labelledby="selected-research" tabindex="0">
+{% include acwm-card.html featured=true %}
 {% include embodiedsmith-card.html featured=true %}
 {% include robosynchallenge-card.html %}
 </div>
 
 <div class="publication-view" id="publications-panel" role="tabpanel" aria-labelledby="publications" tabindex="0" hidden>
-<p class="card-scroll-hint" id="publications-scroll-hint">3 publications · Scroll to explore ↓</p>
+<p class="card-scroll-hint" id="publications-scroll-hint">5 publications · Scroll to explore ↓</p>
 <div id="publications-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="publications" aria-describedby="publications-scroll-hint">
 {% include publication-list.html %}
 </div>
