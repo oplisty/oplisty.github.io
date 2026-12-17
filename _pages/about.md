@@ -249,7 +249,7 @@ redirect_from:
 </div>
 
 <div class="publication-view" id="publications-panel" role="tabpanel" aria-labelledby="publications" tabindex="0" hidden>
-<p class="card-scroll-hint" id="publications-scroll-hint">5 publications · Scroll to explore ↓</p>
+<p class="card-scroll-hint" id="publications-scroll-hint">6 publications · Scroll to explore ↓</p>
 <div id="publications-list" class="two-card-scroll" tabindex="0" role="region" aria-labelledby="publications" aria-describedby="publications-scroll-hint">
 {% include publication-list.html %}
 </div>
