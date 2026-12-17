@@ -239,10 +239,13 @@ redirect_from:
     <button type="button" id="publications" role="tab" aria-controls="publications-panel" aria-selected="false" tabindex="-1">All Publications</button>
   </span>
 </h2>
-<div class="selected-research publication-view" id="selected-research-panel" role="tabpanel" aria-labelledby="selected-research" tabindex="0">
+<div class="publication-view" id="selected-research-panel" role="tabpanel" aria-labelledby="selected-research" tabindex="0">
+<p class="card-scroll-hint" id="selected-research-scroll-hint">3 selected works · Scroll to explore ↓</p>
+<div id="selected-research-list" class="selected-research two-card-scroll" tabindex="0" role="region" aria-labelledby="selected-research" aria-describedby="selected-research-scroll-hint">
 {% include acwm-card.html featured=true %}
 {% include embodiedsmith-card.html featured=true %}
 {% include robosynchallenge-card.html %}
+</div>
 </div>
 
 <div class="publication-view" id="publications-panel" role="tabpanel" aria-labelledby="publications" tabindex="0" hidden>
