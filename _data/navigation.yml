@@ -19,8 +19,5 @@ main:
   - title: "Blog"
     url: "/blog/"
     
-  # - title: "CV-En"
-  #   url: "/files/weidongtang_resume.pdf"
-
   - title: "CV"
-    url: "/files/chinese_resume.pdf"
+    url: "/files/Zepeng-Lin-CV.pdf"
