@@ -309,6 +309,16 @@ Industry Experience
 <div class="experience-container">
 
   <div class="experience-card">
+      <img src="images/meridian-ai.jpg" alt="Meridian AI logo" class="experience-logo">
+      <div class="experience-info">
+          <strong>Meridian AI</strong><br>
+          <em>2027.01 – Present</em><br>
+          Robot Learning Intern working with <a href="https://songwxuan.github.io/"><em>Wenxuan Song</em></a><br>
+          <span class="experience-description">Developing scalable simulation infrastructure and building evaluation frameworks for Robot Use agents and the embodied intelligence of foundation models.</span>
+      </div>
+  </div>
+
+  <div class="experience-card">
       <img src="images/lightwheel.png" alt="Lightwheel ai logo" class="experience-logo">
       <div class="experience-info">
           <strong>Lightwheel AI</strong><br>
